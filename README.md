@@ -6,9 +6,10 @@ Lightweight minimalist new tab page for **Helium Browser**. Free to use for comm
 - **Version**: `1.2.0`
 - **Manifest**: Chromium Extension (Manifest V3)
 
----
-
 ## Preview
+
+https://github.com/user-attachments/assets/84ab3d2c-22f7-4fd8-a001-2f652561de2b
+
 
 ---
 
