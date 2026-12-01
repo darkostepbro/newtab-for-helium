@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="glass" data-glass-tint="dark" data-font="geist">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+  <meta name="application-name" content="Newtab for Helium">
+  <meta name="author" content="Darkostepbro">
+  <meta name="description" content="Lightweight minimalist new tab page for Helium Browser. Free to use for community and helium users">
+  <link rel="icon" type="image/svg+xml" href="assets/tab-icon.svg">
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+  <link rel="apple-touch-icon" sizes="128x128" href="assets/icon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Mona+Sans:wght@400;500;600&family=Montserrat:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap"
+    media="print"
+    onload="this.media='all'"
+  >
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Mona+Sans:wght@400;500;600&family=Montserrat:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap"
+    >
+  </noscript>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wallpaper-stage" aria-hidden="true">
+    <img
+      id="wallpaper-img"
+      class="wallpaper-image"
+      src="assets/dune-default.svg"
+      alt=""
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+    >
+    <div class="wallpaper-scrim"></div>
+  </div>
+
+  <header id="top-bookmark-host" class="top-floating-header">
+    <nav id="bookmark-bar" class="bookmark-nav" data-i18n-aria="navBookmarksAria" aria-label="Floating bookmark bar">
+      <div id="bookmark-pill" class="bookmark-pill">
+        <span id="bookmark-liquid-bg" class="bookmark-liquid-bg" aria-hidden="true"></span>
+        <ul id="bookmark-list" class="bookmark-list"></ul>
+        <span id="bookmark-empty" class="bookmark-empty" data-i18n="bmEmptyShort" hidden>Belum ada bookmark</span>
+      </div>
+      <button
+        type="button"
+        id="open-bookmark-modal-btn"
+        class="bookmark-add-circle"
+        data-i18n-aria="bmAddAria"
+        aria-label="Tambah bookmark baru"
+        title="Tambah bookmark"
+      >
+        <svg class="plus-glyph" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main class="workspace" id="main-workspace">
+    <h1 class="sr-only">Newtab for Helium</h1>
+
+    <div class="launcher-stack">
+      <section id="clock-widget" class="clock-widget" data-i18n-aria="secClockAria" aria-label="Local clock and date">
+        <time id="clock-time" class="clock-time">00:00</time>
+        <div class="clock-meta">
+          <span id="clock-date" class="clock-date">...</span>
+          <span class="clock-sep" aria-hidden="true">•</span>
+          <span id="clock-zone" class="clock-zone">Lokal</span>
+        </div>
+      </section>
+
+      <div id="inline-bookmark-host" class="inline-bookmark-host" hidden></div>
+
+      <section id="search-section" class="search-section" data-i18n-aria="secSearchAria" aria-label="Web search">
+        <div class="search-anchor">
+          <form id="search-form" class="search-shell" data-border-anim="always" role="search" novalidate>
+            <button
+              type="button"
+              id="engine-trigger"
+              class="engine-circle-btn"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="engine-listbox"
+              aria-label="Pilih mesin pencari"
+              title="Pilih mesin pencari"
+            >
+              <span class="engine-prism-ring" aria-hidden="true"></span>
+              <span id="engine-icon-slot" class="engine-icon-slot" aria-hidden="true"></span>
+            </button>
+
+            <input
+              type="search"
+              id="search-input"
+              name="q"
+              class="search-input"
+              placeholder="Ketik kata kunci Google atau URL situs..."
+              autocomplete="off"
+              spellcheck="false"
+            >
+
+            <label for="search-input" class="search-kbd-label" aria-label="Cari (tekan /)" title="Tekan / untuk fokus mencari">/</label>
+
+            <button type="submit" class="search-submit" data-i18n-aria="searchSubmitAria" aria-label="Jalankan pencarian">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+            </button>
+          </form>
+
+          <div id="engine-dropdown" class="engine-dropdown" hidden>
+            <ul
+              id="engine-listbox"
+              class="engine-menu-list"
+              role="listbox"
+              aria-label="Daftar mesin pencari"
+              tabindex="-1"
+            ></ul>
+            <div class="engine-dropdown__footer">
+              <button type="button" id="open-engine-modal-btn" class="engine-add-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+                <span data-i18n="addSearchEngine">Tambah Search Engine</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p id="search-feedback" class="search-feedback" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section id="shortcuts-section" class="shortcuts-section" data-i18n-aria="secShortcutsAria" aria-label="Website shortcuts">
+        <div id="shortcuts-grid" class="shortcuts-grid"></div>
+        <div id="shortcuts-empty" class="shortcuts-empty" hidden>
+          <p class="shortcuts-empty__text" data-i18n="shortcutsEmpty">Belum ada pintasan situs yang ditampilkan.</p>
+          <button type="button" id="empty-add-site-btn" class="ui-btn ui-btn--accent" data-i18n="addFirstSite">
+            Tambah Website Pertama
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="corner-dock">
+    <div id="wallpaper-attribution" class="wallpaper-credit"></div>
+
+    <div class="dock-cluster">
+      <div
+        id="widget-popover"
+        class="widget-popover"
+        role="dialog"
+        data-i18n-aria="widgetPopoverAria"
+        aria-label="Quick widget and element controls"
+        hidden
+      >
+        <div class="widget-popover__header">
+          <span class="widget-popover__title" data-i18n="widgetQuickTitle">Widget & Elemen Layar</span>
+        </div>
+
+        <div class="toggle-row toggle-row--compact">
+          <label for="quick-toggle-clock" class="field-label" data-i18n="lblClockRealtime">Jam & Tanggal Realtime</label>
+          <input type="checkbox" id="quick-toggle-clock" class="ui-switch" checked>
+        </div>
+
+        <div class="toggle-row toggle-row--compact">
+          <label for="quick-toggle-seconds" class="field-label" data-i18n="lblShowSeconds">Tampilkan Detik</label>
+          <input type="checkbox" id="quick-toggle-seconds" class="ui-switch">
+        </div>
+
+        <div class="toggle-row toggle-row--compact">
+          <label for="quick-toggle-search" class="field-label" data-i18n="lblPreviewSearch">Preview Search Form</label>
+          <input type="checkbox" id="quick-toggle-search" class="ui-switch" checked>
+        </div>
+
+        <div class="toggle-row toggle-row--compact">
+          <label for="quick-toggle-bookmarks" class="field-label" data-i18n="lblPreviewBookmarks">Preview Bookmark Bar</label>
+          <input type="checkbox" id="quick-toggle-bookmarks" class="ui-switch" checked>
+        </div>
+
+        <div class="toggle-row toggle-row--compact">
+          <label for="quick-toggle-manage" class="field-label" data-i18n="lblEditIconsMode">Mode Edit Ikon Website</label>
+          <input type="checkbox" id="quick-toggle-manage" class="ui-switch">
+        </div>
+      </div>
+
+      <div class="dock-actions">
+        <button
+          type="button"
+          id="toggle-widget-popover-btn"
+          class="dock-btn"
+          data-i18n-aria="widgetBtnAria"
+          aria-label="Pengaturan cepat widget dan preview"
+          aria-expanded="false"
+          aria-controls="widget-popover"
+          title="Widget & Preview"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.8"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.8"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.8"/>
+            <path d="M14 17.5h7M17.5 14v7"/>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="quick-add-site-btn"
+          class="dock-btn"
+          data-i18n-aria="addSiteAria"
+          aria-label="Tambah website"
+          title="Tambah website"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="open-settings-btn"
+          class="dock-btn dock-btn--outlined"
+          data-i18n-aria="openSettingsAria"
+          aria-label="Buka pengaturan tampilan"
+          aria-expanded="false"
+          aria-controls="settings-drawer"
+          title="Pengaturan tampilan"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Universal Custom Glass Context Menu + Sibling Right-Side Flyout Submenu -->
+  <div
+    id="context-menu"
+    class="glass-context-menu"
+    role="menu"
+    aria-label="Context menu"
+    hidden
+  ></div>
+
+  <div
+    id="context-submenu"
+    class="glass-context-menu glass-context-submenu"
+    role="menu"
+    aria-label="Switch Search Engine"
+    hidden
+  ></div>
+
+  <div id="drawer-backdrop" class="backdrop" hidden></div>
+
+  <aside
+    id="settings-drawer"
+    class="settings-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settings-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <div>
+        <h2 id="settings-title" class="drawer-title">Newtab for Helium</h2>
+        <p id="unsaved-indicator" class="drawer-subtitle">Semua pengaturan telah tersimpan.</p>
+      </div>
+      <button type="button" id="close-settings-btn" class="icon-close-btn" data-i18n-aria="closeSettingsAria" aria-label="Tutup pengaturan">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- TOP SECTION: General / Umum (ID | EN + Startup & Transition Animations) -->
+      <section class="settings-group" aria-labelledby="group-general">
+        <h3 id="group-general" class="group-heading" data-i18n="secGeneral">Umum</h3>
+
+        <div class="field-row">
+          <span class="field-label" id="lang-mode-label" data-i18n="lblLanguage">Bahasa</span>
+          <div class="segmented" role="group" aria-labelledby="lang-mode-label">
+            <button type="button" class="segmented__btn" data-setting-lang="id" aria-pressed="true">ID</button>
+            <button type="button" class="segmented__btn" data-setting-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+
+        <div class="field-stack">
+          <label for="startup-anim-select" class="field-label" data-i18n="lblStartupAnim">Animasi Awal New Tab</label>
+          <select id="startup-anim-select" class="ui-select">
+            <option value="scale" data-i18n="optAnimScale">Fade & Scale Halus</option>
+            <option value="slide" data-i18n="optAnimSlide">Float Slide Bertahap</option>
+            <option value="blur" data-i18n="optAnimBlur">Focus Blur Sinematik</option>
+            <option value="none" data-i18n="optAnimNone">Instan (Tanpa Animasi Awal)</option>
+          </select>
+        </div>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="anim-speed-range" class="field-label" data-i18n="lblAnimSpeed">Kecepatan Transisi & Animasi</label>
+            <output id="anim-speed-output" for="anim-speed-range" class="slider-value">380 ms</output>
+          </div>
+          <input type="range" id="anim-speed-range" class="ui-range" min="140" max="850" step="20" value="380">
+        </div>
+
+        <button type="button" id="replay-startup-anim-btn" class="text-action-btn" data-i18n="btnPreviewAnim">
+          Uji Animasi Awal
+        </button>
+      </section>
+
+      <section class="settings-group" aria-labelledby="group-appearance">
+        <h3 id="group-appearance" class="group-heading" data-i18n="secAppearance">Tema & Tipografi</h3>
+
+        <div class="field-stack">
+          <span class="field-label" id="theme-mode-label" data-i18n="lblThemeMode">Mode Tema</span>
+          <div class="segmented segmented--full" role="group" aria-labelledby="theme-mode-label">
+            <button type="button" class="segmented__btn" data-setting-theme="glass" aria-pressed="true">Glass</button>
+            <button type="button" class="segmented__btn" data-setting-theme="dark" aria-pressed="false" data-i18n="optDark">Gelap</button>
+            <button type="button" class="segmented__btn" data-setting-theme="light" aria-pressed="false" data-i18n="optLight">Terang</button>
+          </div>
+        </div>
+
+        <div id="glass-composition-panel" class="sub-panel">
+          <span class="sub-panel__title" data-i18n="subGlassComp">Komposisi Glass UI</span>
+
+          <div class="field-row">
+            <span class="field-label" id="glass-tint-label" data-i18n="lblGlassTint">Rona Kaca</span>
+            <div class="segmented" role="group" aria-labelledby="glass-tint-label">
+              <button type="button" class="segmented__btn" data-setting-tint="dark" aria-pressed="true">Smoked</button>
+              <button type="button" class="segmented__btn" data-setting-tint="light" aria-pressed="false">Frost</button>
+            </div>
+          </div>
+
+          <div class="field-stack">
+            <div class="slider-header">
+              <label for="glass-blur-range" class="field-label" data-i18n="lblGlassBlur">Blur Kaca</label>
+              <output id="glass-blur-output" for="glass-blur-range" class="slider-value">22 px</output>
+            </div>
+            <input type="range" id="glass-blur-range" class="ui-range" min="0" max="40" step="1" value="22">
+          </div>
+
+          <div class="field-stack">
+            <div class="slider-header">
+              <label for="glass-opacity-range" class="field-label" data-i18n="lblGlassOpacity">Kepadatan Lapisan Kaca</label>
+              <output id="glass-opacity-output" for="glass-opacity-range" class="slider-value">30%</output>
+            </div>
+            <input type="range" id="glass-opacity-range" class="ui-range" min="8" max="82" step="2" value="30">
+          </div>
+
+          <div class="field-stack">
+            <div class="slider-header">
+              <label for="glass-saturate-range" class="field-label" data-i18n="lblGlassSat">Saturasi Bias Kaca</label>
+              <output id="glass-saturate-output" for="glass-saturate-range" class="slider-value">165%</output>
+            </div>
+            <input type="range" id="glass-saturate-range" class="ui-range" min="100" max="220" step="5" value="165">
+          </div>
+
+          <div class="field-stack">
+            <div class="slider-header">
+              <label for="glass-border-range" class="field-label" data-i18n="lblGlassBorder">Ketajaman Tepi Kaca</label>
+              <output id="glass-border-output" for="glass-border-range" class="slider-value">28%</output>
+            </div>
+            <input type="range" id="glass-border-range" class="ui-range" min="0" max="75" step="1" value="28">
+          </div>
+        </div>
+
+        <div class="field-stack">
+          <label for="font-select" class="field-label" data-i18n="lblFont">Pilihan Font</label>
+          <select id="font-select" class="ui-select">
+            <option value="geist">Geist Sans</option>
+            <option value="poppins">Poppins</option>
+            <option value="sfpro">SF Pro Display</option>
+            <option value="montserrat">Montserrat</option>
+            <option value="mona">Mona Sans</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="settings-group" aria-labelledby="group-widgets">
+        <h3 id="group-widgets" class="group-heading" data-i18n="secWidgets">Widget Jam & Preview Elemen</h3>
+
+        <div class="toggle-row">
+          <label for="toggle-clock" class="field-label" data-i18n="lblShowClock">Tampilkan Jam & Tanggal</label>
+          <input type="checkbox" id="toggle-clock" class="ui-switch" checked>
+        </div>
+
+        <div class="toggle-row">
+          <label for="toggle-clock-24h" class="field-label" data-i18n="lblClock24h">Format Waktu 24 Jam</label>
+          <input type="checkbox" id="toggle-clock-24h" class="ui-switch" checked>
+        </div>
+
+        <div class="toggle-row">
+          <label for="toggle-clock-seconds" class="field-label" data-i18n="lblShowSeconds">Tampilkan Detik</label>
+          <input type="checkbox" id="toggle-clock-seconds" class="ui-switch">
+        </div>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="clock-size-range" class="field-label" data-i18n="lblClockSize">Ukuran Jam</label>
+            <output id="clock-size-output" for="clock-size-range" class="slider-value">52 px</output>
+          </div>
+          <input type="range" id="clock-size-range" class="ui-range" min="32" max="84" step="2" value="52">
+        </div>
+
+        <div class="toggle-row">
+          <label for="toggle-search-preview" class="field-label" data-i18n="lblPreviewSearch">Preview Search Form</label>
+          <input type="checkbox" id="toggle-search-preview" class="ui-switch" checked>
+        </div>
+
+        <div class="toggle-row">
+          <label for="toggle-bookmarks" class="field-label" data-i18n="lblPreviewBookmarks">Preview Bookmark Bar</label>
+          <input type="checkbox" id="toggle-bookmarks" class="ui-switch" checked>
+        </div>
+      </section>
+
+      <section class="settings-group" aria-labelledby="group-search-cfg">
+        <div class="group-heading-row">
+          <h3 id="group-search-cfg" class="group-heading" data-i18n="secSearch">Search Form & Custom Engine</h3>
+          <button type="button" id="settings-add-engine-btn" class="text-action-btn">+ Engine</button>
+        </div>
+
+        <div class="field-stack">
+          <label for="search-anim-select" class="field-label" data-i18n="lblSearchBorderAnim">Animasi Border Glass</label>
+          <select id="search-anim-select" class="ui-select">
+            <option value="always" data-i18n="optBorderAlways">Prismatik Aktif (Berputar Halus)</option>
+            <option value="focus" data-i18n="optBorderFocus">Saat Sorot & Fokus Saja</option>
+            <option value="off" data-i18n="optBorderOff">Nonaktif (Mati)</option>
+          </select>
+        </div>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="search-width-range" class="field-label" data-i18n="lblSearchWidth">Lebar Search Form</label>
+            <output id="search-width-output" for="search-width-range" class="slider-value">460 px</output>
+          </div>
+          <input type="range" id="search-width-range" class="ui-range" min="300" max="720" step="10" value="460">
+        </div>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="search-height-range" class="field-label" data-i18n="lblSearchHeight">Tinggi Search Form</label>
+            <output id="search-height-output" for="search-height-range" class="slider-value">44 px</output>
+          </div>
+          <input type="range" id="search-height-range" class="ui-range" min="36" max="60" step="1" value="44">
+        </div>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="search-pad-range" class="field-label" data-i18n="lblSearchPad">Padding Dalam Search</label>
+            <output id="search-pad-output" for="search-pad-range" class="slider-value">5 px</output>
+          </div>
+          <input type="range" id="search-pad-range" class="ui-range" min="3" max="16" step="1" value="5">
+        </div>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="search-radius-range" class="field-label" data-i18n="lblSearchRadius">Radius Sudut Search</label>
+            <output id="search-radius-output" for="search-radius-range" class="slider-value">28 px</output>
+          </div>
+          <input type="range" id="search-radius-range" class="ui-range" min="0" max="32" step="1" value="28">
+        </div>
+
+        <div id="custom-engines-panel" class="sub-panel" hidden>
+          <span class="sub-panel__title" data-i18n="subCustomEngines">Search Engine Kustom Anda</span>
+          <ul id="custom-engines-list" class="manager-list"></ul>
+        </div>
+      </section>
+
+      <section class="settings-group" aria-labelledby="group-bookmarks">
+        <div class="group-heading-row">
+          <h3 id="group-bookmarks" class="group-heading" data-i18n="secBookmarks">Pengaturan & Daftar Bookmark</h3>
+          <button type="button" id="settings-add-bookmark-btn" class="text-action-btn">+ Bookmark</button>
+        </div>
+
+        <div class="sub-panel">
+          <div class="group-heading-row">
+            <span class="sub-panel__title" data-i18n="subManageBookmarks">Kelola Daftar Bookmark</span>
+            <button type="button" id="sync-browser-bookmarks-btn" class="text-action-btn" data-i18n="btnSyncBookmarks" hidden>
+              Sinkron Browser
+            </button>
+          </div>
+          <ul id="settings-bookmark-list" class="manager-list"></ul>
+          <p id="settings-bookmark-empty" class="helper-copy" data-i18n="bmListEmpty" hidden>Daftar bookmark kosong.</p>
+        </div>
+
+        <div class="field-stack">
+          <label for="bookmark-position-select" class="field-label" data-i18n="lblBmPos">Posisi Floating Navbar</label>
+          <select id="bookmark-position-select" class="ui-select">
+            <option value="top" data-i18n="optBmTop">Mengambang di Atas Layar</option>
+            <option value="above-icons" data-i18n="optBmAbove">Di Atas Kolom Pencarian</option>
+          </select>
+        </div>
+
+        <div class="field-stack">
+          <label for="bookmark-display-select" class="field-label" data-i18n="lblBmDisplay">Tampilan Item Bookmark</label>
+          <select id="bookmark-display-select" class="ui-select">
+            <option value="both" data-i18n="optBmBoth">Ikon & Nama Ringkas</option>
+            <option value="icon" data-i18n="optBmIcon">Ikon Saja (Ultra Compact)</option>
+            <option value="text" data-i18n="optBmText">Nama Saja</option>
+          </select>
+        </div>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="bookmark-height-range" class="field-label" data-i18n="lblBmHeight">Tinggi Bookmark</label>
+            <output id="bookmark-height-output" for="bookmark-height-range" class="slider-value">34 px</output>
+          </div>
+          <input type="range" id="bookmark-height-range" class="ui-range" min="26" max="48" step="1" value="34">
+        </div>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="bookmark-pad-range" class="field-label" data-i18n="lblBmPad">Padding Item Bookmark</label>
+            <output id="bookmark-pad-output" for="bookmark-pad-range" class="slider-value">10 px</output>
+          </div>
+          <input type="range" id="bookmark-pad-range" class="ui-range" min="4" max="18" step="1" value="10">
+        </div>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="bookmark-radius-range" class="field-label" data-i18n="lblBmRadius">Radius Sudut Bookmark</label>
+            <output id="bookmark-radius-output" for="bookmark-radius-range" class="slider-value">24 px</output>
+          </div>
+          <input type="range" id="bookmark-radius-range" class="ui-range" min="0" max="28" step="1" value="24">
+        </div>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="bookmark-font-range" class="field-label" data-i18n="lblBmFont">Ukuran Teks Bookmark</label>
+            <output id="bookmark-font-output" for="bookmark-font-range" class="slider-value">12 px</output>
+          </div>
+          <input type="range" id="bookmark-font-range" class="ui-range" min="11" max="15" step="1" value="12">
+        </div>
+      </section>
+
+      <section class="settings-group" aria-labelledby="group-shortcuts">
+        <h3 id="group-shortcuts" class="group-heading" data-i18n="secShortcuts">Ikon Website, Padding & Radius</h3>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="icon-gap-range" class="field-label" data-i18n="lblIconGap">Jarak Antar Ikon</label>
+            <output id="icon-gap-output" for="icon-gap-range" class="slider-value">16 px</output>
+          </div>
+          <input type="range" id="icon-gap-range" class="ui-range" min="2" max="48" step="1" value="16">
+        </div>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="icon-padding-range" class="field-label" data-i18n="lblIconPad">Ukuran Padding Ikon</label>
+            <output id="icon-padding-output" for="icon-padding-range" class="slider-value">10 px</output>
+          </div>
+          <input type="range" id="icon-padding-range" class="ui-range" min="0" max="24" step="1" value="10">
+        </div>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="icon-size-range" class="field-label" data-i18n="lblIconSize">Ukuran Gambar Ikon</label>
+            <output id="icon-size-output" for="icon-size-range" class="slider-value">26 px</output>
+          </div>
+          <input type="range" id="icon-size-range" class="ui-range" min="18" max="44" step="1" value="26">
+        </div>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="icon-radius-range" class="field-label" data-i18n="lblIconRadius">Radius Sudut Ikon</label>
+            <output id="icon-radius-output" for="icon-radius-range" class="slider-value">14 px</output>
+          </div>
+          <input type="range" id="icon-radius-range" class="ui-range" min="0" max="28" step="1" value="14">
+        </div>
+
+        <div class="field-stack">
+          <span class="field-label" id="padding-style-label" data-i18n="lblIconBoxStyle">Gaya Kotak Ikon</span>
+          <div class="segmented segmented--full" role="group" aria-labelledby="padding-style-label">
+            <button type="button" class="segmented__btn" data-setting-pad="glass" aria-pressed="true">Glass</button>
+            <button type="button" class="segmented__btn" data-setting-pad="surface" aria-pressed="false">Surface</button>
+            <button type="button" class="segmented__btn" data-setting-pad="minimal" aria-pressed="false" data-i18n="optNoBox">Tanpa Kotak</button>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label for="toggle-site-labels" class="field-label" data-i18n="lblSiteLabels">Preview Nama Website</label>
+          <input type="checkbox" id="toggle-site-labels" class="ui-switch" checked>
+        </div>
+
+        <p id="auto-hover-hint" class="helper-copy" data-i18n="autoHoverHint" hidden>
+          Auto-hover label aktif (muncul halus 0.55 detik saat kursor diarahkan ke ikon).
+        </p>
+
+        <div class="toggle-row">
+          <label for="toggle-add-tile" class="field-label" data-i18n="lblAddTileBtn">Tombol Tambah di Baris Ikon</label>
+          <input type="checkbox" id="toggle-add-tile" class="ui-switch" checked>
+        </div>
+      </section>
+
+      <section class="settings-group" aria-labelledby="group-wallpaper">
+        <div class="group-heading-row">
+          <h3 id="group-wallpaper" class="group-heading" data-i18n="secWallpaper">Wallpaper (Offline, Unsplash & Upload)</h3>
+          <button type="button" id="generate-unsplash-btn" class="text-action-btn" data-i18n="btnGenerateUnsplash">
+            Generate Unsplash
+          </button>
+        </div>
+
+        <div class="category-chips" id="wallpaper-categories" role="tablist" aria-label="Kategori wallpaper">
+          <button type="button" role="tab" class="chip-btn" data-category="offline" aria-selected="true" data-i18n="catOffline">Offline (5)</button>
+          <button type="button" role="tab" class="chip-btn" data-category="dark" aria-selected="false">Dark Minimal</button>
+          <button type="button" role="tab" class="chip-btn" data-category="architecture" aria-selected="false" data-i18n="catArch">Arsitektur</button>
+          <button type="button" role="tab" class="chip-btn" data-category="nature" aria-selected="false" data-i18n="catNature">Alam & Kabut</button>
+          <button type="button" role="tab" class="chip-btn" data-category="abstract" aria-selected="false" data-i18n="catAbstract">Abstrak</button>
+          <button type="button" role="tab" class="chip-btn" data-category="monochrome" aria-selected="false" data-i18n="catMono">Monokrom</button>
+        </div>
+
+        <p id="wallpaper-status" class="status-note" role="status" aria-live="polite" hidden></p>
+
+        <div id="wallpaper-grid" class="wallpaper-grid" role="tabpanel"></div>
+
+        <div class="wallpaper-more-row">
+          <button type="button" id="shuffle-batch-btn" class="ui-btn ui-btn--full" data-i18n="btnLoadMoreUnsplash">
+            Muat Koleksi Unsplash Lainnya
+          </button>
+        </div>
+
+        <div class="sub-panel">
+          <span class="sub-panel__title" data-i18n="subUploadBg">Upload Gambar dari Perangkat</span>
+          <div class="upload-row">
+            <label for="upload-wallpaper-input" class="ui-btn upload-trigger-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span data-i18n="btnChooseImage">Pilih Gambar Lokal</span>
+            </label>
+            <input
+              type="file"
+              id="upload-wallpaper-input"
+              class="sr-only"
+              accept="image/*"
+              aria-describedby="uploaded-file-info"
+            >
+            <span id="uploaded-file-info" class="helper-copy" data-i18n="uploadHint">Otomatis dioptimasi ringan untuk mode offline.</span>
+          </div>
+        </div>
+
+        <div class="field-stack">
+          <label for="custom-wallpaper-url" class="field-label" data-i18n="lblCustomWallUrl">Atau Tempel Link Gambar Online</label>
+          <div class="inline-input-group">
+            <input
+              type="url"
+              id="custom-wallpaper-url"
+              class="ui-input"
+              placeholder="https://images.unsplash.com/photo-..."
+            >
+            <button type="button" id="apply-custom-wallpaper-btn" class="ui-btn" data-i18n="btnApply">Terapkan</button>
+          </div>
+        </div>
+
+        <div class="field-stack">
+          <div class="slider-header">
+            <label for="wallpaper-dim-range" class="field-label" data-i18n="lblWallDim">Redup Latar</label>
+            <output id="wallpaper-dim-output" for="wallpaper-dim-range" class="slider-value">34%</output>
+          </div>
+          <input type="range" id="wallpaper-dim-range" class="ui-range" min="10" max="75" step="5" value="34">
+        </div>
+      </section>
+
+      <!-- Database Backup (Export / Import Documents) & Cache -->
+      <section class="settings-group" aria-labelledby="group-cache">
+        <h3 id="group-cache" class="group-heading" data-i18n="secDatabase">Database Helium, Backup & Cache</h3>
+
+        <div class="sub-panel">
+          <span class="sub-panel__title" data-i18n="subBackupTitle">Cadangkan & Pulihkan (.helium.json)</span>
+          <p class="helper-copy" data-i18n="backupDesc">
+            Menyimpan seluruh website, bookmark, custom engine, pengaturan, hingga gambar latar ke berkas .helium.json (bawaan di folder Documents).
+          </p>
+          <div class="backup-btn-grid">
+            <button type="button" id="export-backup-btn" class="ui-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span data-i18n="btnExport">Export Data</span>
+            </button>
+
+            <button type="button" id="import-backup-btn" class="ui-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span data-i18n="btnImport">Import Data</span>
+            </button>
+            <input type="file" id="import-backup-file" class="sr-only" accept=".json,.helium.json,application/json">
+          </div>
+          <p id="backup-feedback" class="status-note" role="status" aria-live="polite" hidden></p>
+        </div>
+
+        <p id="cache-scope-desc" class="helper-copy" data-i18n="cacheDesc">
+          Menghapus cache gambar wallpaper sementara, cache ikon situs, dan penyimpanan sesi aplikasi tanpa menghapus pintasan Anda.
+        </p>
+        <div class="cache-row">
+          <span id="cache-usage-label" class="cache-metric">...</span>
+          <button type="button" id="clear-cache-btn" class="ui-btn ui-btn--danger-outline" data-i18n="btnClearCache">
+            Bersihkan Cache
+          </button>
+        </div>
+        <p id="cache-feedback" class="status-note" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section class="settings-group settings-about" aria-label="About Newtab for Helium">
+        <div class="about-header">
+          <img src="assets/tab-icon.svg" alt="" width="28" height="28" class="about-logo">
+          <div>
+            <strong class="about-name">Newtab for Helium</strong>
+            <span class="about-author">by Darkostepbro · v1.2.0</span>
+          </div>
+        </div>
+        <p class="helper-copy">
+          Lightweight minimalist new tab page for Helium Browser. Free to use for community and helium users.
+        </p>
+      </section>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" id="reset-settings-btn" class="ui-btn" data-i18n="btnReset">Atur Ulang</button>
+      <button type="button" id="save-settings-btn" class="ui-btn ui-btn--accent" data-i18n="btnSave">
+        Simpan Pengaturan
+      </button>
+    </div>
+  </aside>
+
+  <!-- Modal: Add / Edit Website -->
+  <div
+    id="site-modal"
+    class="modal-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="site-modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="site-modal-title" class="drawer-title" data-i18n="modalAddSite">Tambah Website</h2>
+        <button type="button" id="close-site-modal-btn" class="icon-close-btn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="site-form" class="modal-form" novalidate>
+        <input type="hidden" id="site-edit-id" value="">
+
+        <div class="site-preview-stage" aria-label="Preview">
+          <div id="site-preview-tile" class="tile-preview-card">
+            <div id="site-preview-box" class="tile-icon-box tile-icon-box--glass">
+              <img
+                id="site-preview-img"
+                class="tile-favicon"
+                src=""
+                alt="Preview"
+                width="26"
+                height="26"
+                hidden
+              >
+              <span id="site-preview-fallback" class="tile-monogram">W</span>
+            </div>
+            <span id="site-preview-label" class="tile-label">Website</span>
+          </div>
+          <p id="favicon-detect-status" class="helper-copy" data-i18n="faviconHint">Ketik alamat situs untuk deteksi ikon otomatis.</p>
+        </div>
+
+        <div class="field-stack">
+          <label for="site-url-input" class="field-label" data-i18n="lblSiteUrl">Alamat URL Website</label>
+          <input
+            type="text"
+            id="site-url-input"
+            class="ui-input"
+            placeholder="https://example.com"
+            required
+          >
+        </div>
+
+        <div class="field-stack">
+          <label for="site-name-input" class="field-label" data-i18n="lblSiteName">Nama Website</label>
+          <input
+            type="text"
+            id="site-name-input"
+            class="ui-input"
+            data-i18n-placeholder="phAutoDomain"
+            placeholder="Otomatis dari domain jika dikosongkan"
+          >
+        </div>
+
+        <div class="field-stack">
+          <label for="site-padding-select" class="field-label" data-i18n="lblIconBoxStyle">Gaya Kotak Ikon</label>
+          <select id="site-padding-select" class="ui-select">
+            <option value="inherit">Glass</option>
+            <option value="glass">Glass UI</option>
+            <option value="surface">Surface Solid</option>
+            <option value="minimal" data-i18n="optNoBox">Tanpa Kotak</option>
+          </select>
+        </div>
+
+        <div class="toggle-row">
+          <label for="site-show-label-input" class="field-label" data-i18n="lblShowThisSiteLabel">Tampilkan Nama Website Ini</label>
+          <input type="checkbox" id="site-show-label-input" class="ui-switch" checked>
+        </div>
+
+        <div class="field-stack">
+          <label for="site-custom-icon-input" class="field-label" data-i18n="lblCustomIconUrl">URL Ikon Kustom (Opsional)</label>
+          <input
+            type="url"
+            id="site-custom-icon-input"
+            class="ui-input"
+            data-i18n-placeholder="phAutoDetect"
+            placeholder="Kosongkan untuk deteksi otomatis"
+          >
+        </div>
+
+        <p id="site-form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" id="delete-site-btn" class="ui-btn ui-btn--danger-outline" data-i18n="btnDelete" hidden>
+            Hapus
+          </button>
+          <div class="modal-actions__right">
+            <button type="button" id="cancel-site-modal-btn" class="ui-btn" data-i18n="btnCancel">Batal</button>
+            <button type="submit" id="submit-site-btn" class="ui-btn ui-btn--accent" data-i18n="btnSaveSite">Simpan Website</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Bookmark -->
+  <div
+    id="bookmark-modal"
+    class="modal-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bookmark-modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="bookmark-modal-title" class="drawer-title" data-i18n="modalAddBm">Tambah Bookmark</h2>
+        <button type="button" id="close-bookmark-modal-btn" class="icon-close-btn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="bookmark-form" class="modal-form" novalidate>
+        <input type="hidden" id="bookmark-edit-id" value="">
+
+        <div class="field-stack">
+          <label for="bookmark-url-input" class="field-label" data-i18n="lblBmUrl">Alamat URL Bookmark</label>
+          <input
+            type="text"
+            id="bookmark-url-input"
+            class="ui-input"
+            placeholder="https://example.com"
+            required
+          >
+        </div>
+
+        <div class="field-stack">
+          <label for="bookmark-title-input" class="field-label" data-i18n="lblBmTitle">Judul Bookmark</label>
+          <input
+            type="text"
+            id="bookmark-title-input"
+            class="ui-input"
+            data-i18n-placeholder="phBmTitle"
+            placeholder="Judul bookmark (opsional)"
+          >
+        </div>
+
+        <p id="bookmark-form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <div class="modal-actions__right">
+            <button type="button" id="cancel-bookmark-modal-btn" class="ui-btn" data-i18n="btnCancel">Batal</button>
+            <button type="submit" id="submit-bookmark-btn" class="ui-btn ui-btn--accent" data-i18n="btnSaveBm">Simpan Bookmark</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Custom Search Engine -->
+  <div
+    id="engine-modal"
+    class="modal-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="engine-modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="engine-modal-title" class="drawer-title" data-i18n="modalAddEngine">Tambah Search Engine Kustom</h2>
+        <button type="button" id="close-engine-modal-btn" class="icon-close-btn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="engine-form" class="modal-form" novalidate>
+        <div class="field-stack">
+          <label for="engine-custom-name" class="field-label" data-i18n="lblEngineName">Nama Search Engine</label>
+          <input
+            type="text"
+            id="engine-custom-name"
+            class="ui-input"
+            data-i18n-placeholder="phEngineName"
+            placeholder="Nama mesin pencari"
+            required
+          >
+        </div>
+
+        <div class="field-stack">
+          <label for="engine-custom-url" class="field-label" data-i18n="lblEngineUrl">URL Pencarian (gunakan %s untuk kata kunci)</label>
+          <input
+            type="text"
+            id="engine-custom-url"
+            class="ui-input"
+            placeholder="https://example.com/search?q=%s"
+            required
+          >
+          <p class="helper-copy" data-i18n="engineUrlHint">Jika tidak menulis %s, kata kunci otomatis ditambahkan di akhir URL.</p>
+        </div>
+
+        <p id="engine-form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <div class="modal-actions__right">
+            <button type="button" id="cancel-engine-modal-btn" class="ui-btn" data-i18n="btnCancel">Batal</button>
+            <button type="submit" id="ui-save-engine-btn" class="ui-btn ui-btn--accent" data-i18n="btnSaveEngine">Simpan Engine</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

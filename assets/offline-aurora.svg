@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#03070e"/>
+      <stop offset="58%" stop-color="#071521"/>
+      <stop offset="100%" stop-color="#04080f"/>
+    </linearGradient>
+    <radialGradient id="aurora1" cx="34%" cy="32%" r="52%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.28"/>
+      <stop offset="48%" stop-color="#0ea5e9" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora2" cx="72%" cy="28%" r="46%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <ellipse cx="660" cy="340" rx="880" ry="320" fill="url(#aurora1)"/>
+  <ellipse cx="1360" cy="300" rx="760" ry="290" fill="url(#aurora2)"/>
+  <path d="M0,700 L310,560 L590,655 L960,485 L1310,640 L1610,535 L1920,665 L1920,1080 L0,1080 Z" fill="#09131d"/>
+  <path d="M0,785 L430,660 L820,760 L1220,615 L1590,745 L1920,685 L1920,1080 L0,1080 Z" fill="#050b12"/>
+</svg>

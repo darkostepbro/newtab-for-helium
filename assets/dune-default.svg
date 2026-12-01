@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#040507"/>
+      <stop offset="55%" stop-color="#090b0f"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </linearGradient>
+    <linearGradient id="duneHighlight" x1="0.15" y1="0.2" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#1a1d24"/>
+      <stop offset="38%" stop-color="#cfd4dc" stop-opacity="0.72"/>
+      <stop offset="52%" stop-color="#757c88" stop-opacity="0.48"/>
+      <stop offset="82%" stop-color="#14171d"/>
+      <stop offset="100%" stop-color="#07080b"/>
+    </linearGradient>
+    <linearGradient id="duneRidge" x1="0.3" y1="0" x2="0.75" y2="1">
+      <stop offset="0%" stop-color="#eef1f6" stop-opacity="0.55"/>
+      <stop offset="32%" stop-color="#69707d" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#0a0c10" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="duneFore" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22262f"/>
+      <stop offset="42%" stop-color="#484e5a"/>
+      <stop offset="78%" stop-color="#14171e"/>
+      <stop offset="100%" stop-color="#07080b"/>
+    </linearGradient>
+    <radialGradient id="crestGlow" cx="62%" cy="38%" r="44%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="48%" stop-color="#9ca3af" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <ellipse cx="1180" cy="410" rx="760" ry="340" fill="url(#crestGlow)"/>
+  <path d="M940,260 C1120,130 1440,95 1920,120 L1920,660 L780,580 C820,420 865,315 940,260 Z" fill="#0d0f14"/>
+  <path d="M950,256 C1095,190 1285,205 1390,275 C1245,295 1075,380 835,470 C855,370 895,292 950,256 Z" fill="url(#duneRidge)"/>
+  <path d="M0,485 C340,468 690,488 1030,368 C1225,299 1320,265 1392,276 C1495,355 1675,540 1920,650 L1920,1080 L0,1080 Z" fill="url(#duneHighlight)"/>
+  <path d="M0,545 C390,520 790,555 1235,458 C1510,398 1735,495 1920,620 L1920,1080 L0,1080 Z" fill="url(#duneFore)" opacity="0.86"/>
+  <path d="M0,695 C440,655 910,735 1420,680 C1630,658 1795,690 1920,735 L1920,1080 L0,1080 Z" fill="#0b0d11" opacity="0.84"/>
+</svg>
