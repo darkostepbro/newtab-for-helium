@@ -10,12 +10,6 @@ Lightweight minimalist new tab page for **Helium Browser**. Free to use for comm
 
 ## Preview
 
-<!-- Video preview placeholder: drag and drop your .mp4 video directly into the GitHub README editor to replace this image line. -->
-
-Uploading Preview.mp4…
-
-
-
 ---
 
 ## Installation in Helium Browser
