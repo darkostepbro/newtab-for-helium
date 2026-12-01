@@ -2,7 +2,7 @@
 
 Lightweight minimalist new tab page for **Helium Browser**. Free to use for community and Helium browser users.
 
-it's time to change your default new tab page helium to this theme.
+it's time to switch your default new tab page helium to this theme.
 
 - **Author**: Darkostepbro
 - **Version**: `1.2.0`
