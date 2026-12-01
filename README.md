@@ -11,7 +11,10 @@ Lightweight minimalist new tab page for **Helium Browser**. Free to use for comm
 ## Preview
 
 <!-- Video preview placeholder: drag and drop your .mp4 video directly into the GitHub README editor to replace this image line. -->
-![Newtab for Helium - Video Preview Placeholder](docs/preview-dummy.png)
+
+Uploading Preview.mp4…
+
+
 
 ---
 
@@ -46,10 +49,5 @@ Lightweight minimalist new tab page for **Helium Browser**. Free to use for comm
 
 ---
 
-## Replace Dummy Preview
-
-To replace the placeholder above with your video demo:
-1. Open [README.md](README.md) in the GitHub web editor (`Edit this file`).
-2. Delete the `![Newtab for Helium - Video Preview Placeholder](docs/preview-dummy.png)` line.
-3. Drag and drop your `.mp4` or `.webm` screen recording directly into the GitHub editor.
-4. Optionally remove `docs/preview-dummy.png` once your video is uploaded.
+## Credits
+Thanks to use this newtab for helium browser. check more about [Helium Browser](https://helium.computer/) & The projects too : [GitHub of Helium Browser](https://github.com/imputnet/helium)
